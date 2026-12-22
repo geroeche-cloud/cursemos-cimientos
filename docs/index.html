@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cimientos de Cursemos Ingeniería</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1836">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/favicon.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Cimientos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#0a1836;--navy2:#101f4a;--blue:#3b6bff;--blue7:#1e42b0;--blue3:#9cb6ff;
+ --bg:#f4f6fa;--card:#ffffff;--soft:#eef1f6;--line:#e3e8ef;--ink:#0b0f1a;--ink2:#3a4252;--mute:#545c6b;
+ --link:#1e42b0;--chip:#e8eeff;--r:10px;color-scheme:light}
+:root[data-tema=azul]{
+ --bg:#0a1430;--card:#101d40;--soft:#13234c;--line:rgba(255,255,255,.09);--ink:#f4f6fa;--ink2:#c8cdd8;--mute:#a8aebc;
+ --link:#9cb6ff;--chip:rgba(59,107,255,.18);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;margin:0;letter-spacing:-.01em}
+a{color:var(--link)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* franja de arriba: azul marino, ahí va el logo */
+header{position:relative;overflow:hidden;color:#f4f6fa;background:linear-gradient(135deg,#0a1836 0%,#101f4a 60%,#16306e 100%)}
+header canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.head{position:relative;display:flex;align-items:center;gap:28px;padding:28px 20px 30px;max-width:1080px;margin:0 auto}
+.head img{width:210px;flex:none}
+.head .t{flex:1}
+.head h1{font-size:clamp(24px,3vw,32px)}
+.head p{margin:4px 0 0;color:#c8cdd8;font-size:14.5px}
+.tema{flex:none;display:flex;padding:3px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.tema button{border:0;background:none;color:#c8cdd8;min-height:38px;padding:0 12px;border-radius:6px;font-size:13.5px;font-weight:500;cursor:pointer}
+.tema button[aria-pressed=true]{background:#fff;color:#0a1836}
+
+/* pestañas */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:50px;padding:0 13px;color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:500;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--blue)}
+
+section{padding:40px 0 4px}
+h2{font-size:24px;margin-bottom:4px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+
+/* qué es */
+.pitch{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.pc{padding:20px;display:flex;flex-direction:column}
+.pc small{color:var(--mute);font-size:13px;font-weight:500}
+.pc p{margin:8px 0 16px;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:7px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap;align-self:flex-start}
+.btn.sec{background:var(--card);color:var(--link);border-color:var(--line)}
+.btn.sec:hover{border-color:var(--blue)}
+
+/* números */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.num{padding:20px 22px;border-right:1px solid var(--line)}
+.num:last-child{border-right:0}
+.num small{display:block;color:var(--mute);font-size:13px}
+.num b{display:block;font:500 40px/1.1 "Space Grotesk",sans-serif;margin:6px 0 4px;color:var(--ink)}
+.num span{font-size:14px;color:var(--ink2)}
+.note{margin:12px 0 0;color:var(--mute);font-size:13.5px}
+
+/* documentos */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.find{flex:1 1 240px;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.find input{flex:1;border:0;background:none;color:var(--ink);font:15px Inter,sans-serif;min-height:42px}
+.find input:focus{outline:none}
+.find:focus-within{border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:14px;font-weight:500;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.list{overflow:hidden}
+.doc{display:grid;grid-template-columns:108px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.doc:first-child{border-top:0}
+.thumb{all:unset;cursor:zoom-in;width:108px;height:76px;border-radius:6px;background:#0a1020;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.thumb img{max-width:100%;max-height:100%}
+.thumb.none{cursor:default;background:var(--soft);color:var(--mute);font-size:12px}
+.thumb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.doc h3{font-size:16px}
+.doc p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.doc .m{display:block;margin-top:4px;color:var(--mute);font-size:12.5px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
+.st.ok{background:var(--chip);color:var(--link)}
+.empty{padding:20px;color:var(--mute)}
+
+/* tablas */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12.5px;font-weight:500;color:var(--mute);padding:10px 16px;background:var(--soft)}
+td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top;font-size:14.5px;color:var(--ink2)}
+td b{color:var(--ink);font-weight:600}
+td.n{font:500 18px "Space Grotesk",sans-serif;color:var(--blue);width:44px}
+.tbl{overflow:hidden}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.todo{list-style:none;margin:0;padding:6px 18px}
+.todo li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.todo li:first-child{border-top:0}
+.todo li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:4px;border:1.5px solid var(--blue)}
+
+/* marca */
+.brand{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px}
+.plate{height:150px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#0a1836,#101f4a);margin-bottom:12px}
+.plate img{max-height:76%;max-width:80%}
+.bt{padding:16px}
+.bt h3{font-size:15px}
+.bt p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.sw button{all:unset;cursor:pointer;font-size:11.5px;color:var(--mute);display:flex;flex-direction:column;gap:6px}
+.sw button span{height:44px;border-radius:6px;border:1px solid var(--line)}
+.sw button:focus-visible{outline:2px solid var(--blue);border-radius:6px}
+
+/* reglas */
+.rules{margin:0;padding:6px 18px 6px 40px;columns:2;column-gap:36px}
+.rules li{break-inside:avoid;padding:10px 0;color:var(--mute);font-size:14.5px}
+.rules li::marker{color:var(--blue);font-weight:600}
+.rules b{color:var(--ink);font-weight:600}
+footer{padding:40px 0 48px;color:var(--mute);font-size:13px}
+
+/* visor y aviso */
+.lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgba(6,7,12,.75)}
+.lb.on{display:grid}
+.lb .card{width:min(960px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.lbt{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line)}
+.lbt h3{flex:1;font-size:16px}
+.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:7px;font-size:22px;color:var(--mute)}
+.x:hover{background:var(--soft)}
+.x:focus-visible{outline:2px solid var(--blue)}
+.lbp{flex:1;min-height:0;display:grid;place-items:center;padding:16px;background:#0a1020}
+.lbp img{max-width:100%;max-height:calc(100vh - 140px)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translateX(-50%);padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+
+@media(max-width:820px){
+ .head{flex-wrap:wrap;gap:14px 18px;padding:20px 18px 22px}.head img{width:150px}.head .t{flex-basis:100%;order:3}
+ .tema{margin-left:auto}
+ .pitch,.two,.brand{grid-template-columns:1fr}
+ .nums{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:0}.num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .doc{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:14px}.thumb{width:84px;height:62px}
+ .side{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+ .rules{columns:1}
+ .tbl{overflow-x:auto}.tbl table{min-width:560px}
+}
+@media(prefers-reduced-motion:reduce){header canvas{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <canvas id="red" aria-hidden="true"></canvas>
+  <div class="head">
+    <img src="archivos/logo.png" alt="Cursemos Ingeniería">
+    <div class="t"><h1>Cimientos de la empresa</h1><p>Tablero de la empresa · actualizado al 22-12-2026</p></div>
+    <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="claro" aria-pressed="true">Claro</button><button type="button" data-t="azul" aria-pressed="false">Azul</button></div>
+  </div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap" id="tabs">
+  <a href="#que-es" class="on">Qué es</a><a href="#numeros">Números</a><a href="#documentos">Documentos</a><a href="#areas">Áreas</a><a href="#agenda">Agenda</a><a href="#marca">Marca</a><a href="#reglas">Reglas</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="que-es">
+    <h2>Qué es</h2>
+    <p class="lead">Listo para pegar en un mail, un WhatsApp o un formulario.</p>
+    <div class="pitch" id="pitch"></div>
+  </section>
+
+  <section id="numeros">
+    <h2>Números</h2>
+    <p class="lead">Lo único que se puede decir hoy en cifras.</p>
+    <div class="card nums">
+      <div class="num"><small>Alcance</small><b>933</b><span>personas alcanzadas</span></div>
+      <div class="num"><small>Red académica</small><b>4</b><span>universidades: UNCo, UBA, UTN y UNPSJB</span></div>
+      <div class="num"><small>Producto</small><b>9</b><span>laboratorios de estudio interactivos</span></div>
+      <div class="num"><small>Contenido</small><b>50</b><span>ejercicios en el taller del final de AM3</span></div>
+    </div>
+    <p class="note">Fuente: Documento central, diciembre de 2026. Todavía no hay ventas, clientes ni convenios firmados. La forma jurídica está en definición.</p>
+  </section>
+
+  <section id="documentos">
+    <h2>Documentos</h2>
+    <p class="lead">Tocá la miniatura para verla grande, o «Abrir» para el archivo completo.</p>
+    <div class="tools">
+      <label class="find"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.55"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar un documento" aria-label="Buscar un documento"></label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="card list" id="docs"></div>
+  </section>
+
+  <section id="areas">
+    <h2>Áreas</h2>
+    <p class="lead">Las mismas siete áreas que en la barra lateral de Claude.</p>
+    <div class="card tbl"><table><thead><tr><th>#</th><th>Área</th><th>Dónde está</th><th>Qué sigue</th></tr></thead><tbody id="areas-b"></tbody></table></div>
+  </section>
+
+  <section id="agenda">
+    <h2>Agenda y pendientes</h2>
+    <p class="lead">Lo que viene y lo que solo podés hacer vos.</p>
+    <div class="two">
+      <div class="card tbl"><table><thead><tr><th>Fecha</th><th>Qué</th></tr></thead><tbody>
+        <tr><td><b>4-1</b></td><td>Reunión con un candidato de seguridad<br><span style="color:var(--mute);font-size:13px">Equipo y talento</span></td></tr>
+        <tr><td><b>5-1</b></td><td>Reunión con ANIDE, 11 h<br><span style="color:var(--mute);font-size:13px">Alianzas</span></td></tr>
+        <tr><td><b>5-1</b></td><td>Reunión con ENE<br><span style="color:var(--mute);font-size:13px">Alianzas · hora a confirmar</span></td></tr>
+      </tbody></table></div>
+      <div class="card"><ul class="todo">
+        <li>Activar la verificación en dos pasos en GitHub y guardar los códigos fuera de la Mac</li>
+        <li>Exportar los chats de claude.ai (Configuración → Privacidad)</li>
+        <li>Copiar el respaldo de las sesiones a un disco externo</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="marca">
+    <h2>Marca</h2>
+    <p class="lead">El logo es cromado: va siempre sobre fondo oscuro, tal cual. Para fondos claros todavía no hay una versión aprobada.</p>
+    <div class="brand">
+      <div class="card bt"><div class="plate"><img src="archivos/logo.png" alt="Logo completo"></div><h3>Logo completo</h3><p>Marca/Logos oficiales/Logo completo.png</p></div>
+      <div class="card bt"><div class="plate"><img src="archivos/isotipo.png" alt="Isotipo"></div><h3>Isotipo</h3><p>Marca/Logos oficiales/Isotipo.png</p></div>
+      <div class="card bt"><h3 style="margin-bottom:10px">Paleta · tocá para copiar</h3><div class="sw" id="sw"></div><p>Títulos en Space Grotesk, texto en Inter.</p></div>
+    </div>
+  </section>
+
+  <section id="reglas">
+    <h2>Reglas</h2>
+    <p class="lead">Lo que cuida la credibilidad de la empresa.</p>
+    <ol class="card rules" id="rules"></ol>
+  </section>
+
+  <footer>Fuente de verdad: Sistema de la empresa/Documentos/Central/Documento central · Cursemos Ingeniería y NEO.md</footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT"><div class="card">
+  <div class="lbt"><h3 id="lbT"></h3><a class="btn" id="lbA" target="_blank" rel="noopener">Abrir</a><button class="x" id="lbX" type="button" aria-label="Cerrar">×</button></div>
+  <div class="lbp"><img id="lbI" alt=""></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2000)};
+const copy=async(x,ok)=>{try{await navigator.clipboard.writeText(x);toast(ok||'Copiado')}catch(_){toast('No se pudo copiar: seleccioná el texto a mano')}};
+
+// tema claro o azul, recordado en este dispositivo
+const setT=t=>{document.documentElement.dataset.tema=t==='azul'?'azul':'';document.querySelectorAll('.tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));try{localStorage.setItem('cimientos-tema',t)}catch(_){}};
+document.querySelector('.tema').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setT(b.dataset.t)});
+try{setT(localStorage.getItem('cimientos-tema')||'claro')}catch(_){setT('claro')}
+
+const texts=[
+ {t:"En una línea",x:"Cursemos Ingeniería es la red de estudiantes de ingeniería que conecta estudiantes, universidades, oportunidades e industria, con simuladores y laboratorios interactivos para cada materia."},
+ {t:"En un párrafo",x:"Cursemos Ingeniería es una plataforma y comunidad de estudiantes de ingeniería nacida en Neuquén en 2026. Conecta estudiantes, universidades, oportunidades e industria, y cada universidad tiene un campus con un embajador estudiante. Neo Ingeniería es su área de tecnología: simuladores, laboratorios interactivos y herramientas educativas para estudiar cada materia. Ya llegamos a 933 personas de 4 universidades (UNCo, UBA, UTN y UNPSJB) con 9 laboratorios. Para los estudiantes, la plataforma y los simuladores son gratis. Más en cursemosingenieria.com."}
+];
+$('pitch').innerHTML=texts.map((p,i)=>`<div class="card pc"><small>${p.t}</small><p>${p.x}</p><button class="btn sec" type="button" data-i="${i}">Copiar</button></div>`).join('');
+$('pitch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(texts[b.dataset.i].x,'Texto copiado')});
+
+const docs=[
+ {n:"Presentación general",f:"La red de estudiantes de ingeniería. Para universidades, empresas y prensa.",c:"Qué es",s:"Lista para compartir",ok:1,img:"vistas/presentacion-general.jpg",a:"archivos/presentacion-general.pdf",m:"PDF · 9 páginas · 2,8 MB"},
+ {n:"Neo Ingeniería y catálogo de simuladores",f:"Qué hace Neo y qué simuladores hay. Para docentes, cátedras y desarrolladores.",c:"Qué es",s:"Lista para compartir",ok:1,img:"vistas/presentacion-neo.jpg",a:"archivos/presentacion-neo.pdf",m:"PDF · 9 páginas · 3,1 MB"},
+ {n:"Resumen ejecutivo",f:"Cursemos y Neo en una página. Es la versión interna: para mandar afuera, usá la presentación general.",c:"Qué es",s:"Uso interno",ok:0,img:"",a:"",m:"Guardado solo en tu compu: Sistema de la empresa/Documentos"},
+ {n:"Propuesta para empresas y sponsors",f:"La propuesta de negocios general, sin montos.",c:"Propuestas",s:"Lista para compartir",ok:1,img:"vistas/propuesta-empresas.jpg",a:"archivos/propuesta-empresas.pdf",m:"PDF · 3 páginas · 0,7 MB"},
+ {n:"Propuesta para docentes y universidades",f:"Para cátedras que quieran usar o encargar un simulador.",c:"Propuestas",s:"Lista para compartir",ok:1,img:"vistas/propuesta-docentes.jpg",a:"archivos/propuesta-docentes.pdf",m:"PDF · 3 páginas · 0,7 MB"},
+ {n:"Pedido de acompañamiento técnico en IT",f:"Para pedirle mentoría técnica a una empresa.",c:"Propuestas",s:"Lista para compartir",ok:1,img:"vistas/pedido-it.jpg",a:"archivos/pedido-it.pdf",m:"PDF · 2 páginas · 0,6 MB"},
+ {n:"Propuesta 2027 para Tecpetrol",f:"Versión sin monto, previa a la reunión del 22-12. Se rehace con presupuesto anual.",c:"Propuestas",s:"A rehacer",ok:0,img:"",a:"",m:"Guardado solo en tu compu: Propuesta Tecpetrol · todo junto"},
+ {n:"Invitación a embajadores",f:"Para sumar un embajador en otra universidad o provincia.",c:"Equipo",s:"A afinar",ok:0,img:"vistas/invitacion-embajadores.jpg",a:"archivos/invitacion-embajadores.pdf",m:"PDF · 7 páginas · 2,4 MB"},
+ {n:"Convocatoria de Neo · flyer cuadrado",f:"Para buscar desarrolladores y diseñadores en Instagram y LinkedIn.",c:"Equipo",s:"Lista para compartir",ok:1,img:"vistas/flyer-neo-1x1.jpg",a:"archivos/flyer-neo-1x1.png",m:"PNG · 1:1"},
+ {n:"Convocatoria de Neo · flyer vertical",f:"La misma convocatoria en formato vertical.",c:"Equipo",s:"Lista para compartir",ok:1,img:"vistas/flyer-neo-4x5.jpg",a:"archivos/flyer-neo-4x5.png",m:"PNG · 4:5"},
+ {n:"Invitación a desarrolladores",f:"Pieza completa para sumar desarrolladores a Neo.",c:"Equipo",s:"Falta hacerla",ok:0,img:"",a:"",m:"Pendiente"}
+];
+const cats=["Todo",...new Set(docs.map(d=>d.c))];let cur="Todo";
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const draw=()=>{
+ const q=norm($('q').value.trim());
+ $('chips').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+ const l=docs.map((d,i)=>({...d,i})).filter(d=>(cur==="Todo"||d.c===cur)&&(!q||norm(d.n+' '+d.f+' '+d.c).includes(q)));
+ $('docs').innerHTML=l.length?l.map(d=>`<div class="doc">${d.img?`<button class="thumb" type="button" data-i="${d.i}" aria-label="Ver grande: ${d.n}"><img src="${d.img}" alt="" loading="lazy"></button>`:`<div class="thumb none">${d.a===""&&d.s==="Falta hacerla"?"Pendiente":"En tu compu"}</div>`}<div><h3>${d.n}</h3><p>${d.f}</p><span class="m">${d.m}</span></div><div class="side"><span class="st${d.ok?' ok':''}">${d.s}</span>${d.a?`<a class="btn sec" href="${d.a}" target="_blank" rel="noopener">Abrir</a>`:''}</div></div>`).join(''):'<p class="empty">No hay documentos con esa búsqueda.</p>';
+};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;draw()});
+$('q').addEventListener('input',draw);draw();
+
+let last=null;
+const open=d=>{last=document.activeElement;$('lbT').textContent=d.n;$('lbI').src=d.img;$('lbI').alt='Vista previa: '+d.n;$('lbA').href=d.a;$('lb').classList.add('on');$('lbX').focus()};
+const close=()=>{$('lb').classList.remove('on');last&&last.focus()};
+$('docs').addEventListener('click',e=>{const b=e.target.closest('.thumb[data-i]');if(b)open(docs[b.dataset.i])});
+$('lbX').addEventListener('click',close);$('lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('lb').classList.contains('on'))close()});
+
+const areas=[
+ ["0","Dirección","Diseño de CURSEMOS OS 2.0 propuesto. Fase 0 en curso: respaldo de sesiones e inventario.","Crear la organización de GitHub"],
+ ["1","Comunidad, alianzas y empresas","Conversación con Tecpetrol en curso. Embajadores en UNCo, UBA y UTN FRBA.","5-1: reuniones con ANIDE y ENE"],
+ ["2","Neo · plataforma y web","Web en línea en cursemosingenieria.com.","App con login de estudiantes y auditoría de seguridad"],
+ ["3","Simuladores y talleres","9 laboratorios publicados y el taller del final de AM3, con 50 ejercicios.","Plantilla oficial para simuladores nuevos"],
+ ["4","Equipo y talento","7 candidatos en conversación: 3D, full-stack, UX y seguridad.","Contrato con cesión de derechos antes de que alguien programe"],
+ ["5","Redes y contenido","Más de 40 videos y reels terminados, ninguno con link de publicación registrado.","Registrar dónde y cuándo se publicó cada uno"],
+ ["6","Legal y jurídico","Estructura definida: SAS con un solo socio. Asesores elegidos para contactar.","Primera consulta y registro de la marca en el INPI"]
+];
+$('areas-b').innerHTML=areas.map(a=>`<tr><td class="n">${a[0]}</td><td><b>${a[1]}</b></td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('');
+
+const pal=[["#06070C","Fondo"],["#0E1119","Superficie"],["#C0C8D4","Titanio"],["#3B6BFF","Azul"],["#F4F6FA","Texto"]];
+$('sw').innerHTML=pal.map(p=>`<button type="button" data-h="${p[0]}" aria-label="Copiar ${p[1]} ${p[0]}"><span style="background:${p[0]}"></span>${p[1]}<br>${p[0]}</button>`).join('');
+$('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(b.dataset.h,'Color '+b.dataset.h+' copiado')});
+
+const rules=[["Nada sale sin tu OK.","Ningún mail, mensaje, publicación ni firma."],["Sin «sin fines de lucro».","Y sin afirmar una forma jurídica hasta que esté inscripta."],["Sin acuerdos que no existen.","Ni financiamiento, ni sponsors, ni avales sin firma."],["Los precios internos de Neo no salen.","Las cotizaciones externas se arman aparte."],["No se nombra a la comunidad.","Ni docentes, ni embajadores, ni estudiantes, sin permiso."],["Cursemos no reemplaza a la universidad.","La acompaña."],["El logo, tal cual.","Sin recolorear, deformar ni recrear."],["Mapas de Argentina con Malvinas.","Siempre."]];
+$('rules').innerHTML=rules.map(r=>`<li><b>${r[0]}</b> ${r[1]}</li>`).join('');
+
+// pestaña activa
+const tabs=[...document.querySelectorAll('#tabs a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+
+// la red, solo en la franja de arriba y tranquila
+const cv=$('red'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,pts=[],raf;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const n=Math.round(Math.max(18,W/34));while(pts.length<n)pts.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.00012,vy:(Math.random()-.5)*.00018});pts.length=n;if(still)frame()};
+const frame=()=>{cx.clearRect(0,0,W,H);
+ for(const p of pts){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1}}
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot((a.x-b.x)*W,(a.y-b.y)*H);if(d<130){cx.strokeStyle=`rgba(110,147,255,${(1-d/130)*.5})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x*W,a.y*H);cx.lineTo(b.x*W,b.y*H);cx.stroke()}}
+ for(const p of pts){cx.fillStyle='rgba(156,182,255,.9)';cx.beginPath();cx.arc(p.x*W,p.y*H,1.8,0,7);cx.fill()}
+ if(!still)raf=requestAnimationFrame(frame)};
+new ResizeObserver(size).observe(cv);
+document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&!still)raf=requestAnimationFrame(frame)});
+if(!still)raf=requestAnimationFrame(frame);
+
+// app instalable: guarda lo último que abriste para verlo sin conexión
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
