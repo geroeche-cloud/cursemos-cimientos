@@ -1,6 +1,6 @@
 // Siempre trae lo último de internet. Si no hay conexión, muestra la última
 // versión que se abrió en este dispositivo. Nunca guarda la página de la clave.
-const CACHE = 'cimientos-v1';
+const CACHE = 'cimientos-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
